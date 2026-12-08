@@ -1,0 +1,42 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ shop_name|default:"The Reading Room" }} — Home</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'home_page' %}" class="brand">Bookish.</a>
+            <div class="nav-links">
+                <a href="{% url 'home_page' %}" class="active">Home</a>
+                <a href="{% url 'catalog' %}">Books</a>
+                <a href="{% url 'about_us' %}">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container center fade-in">
+        <div class="hero-card">
+            <img src="{% static 'images/bookinist.jpg' %}" alt="Bookshop Logo" class="logo">
+            <span class="eyebrow">CURATED INDEPENDENT BOOKSHOP</span>
+            <h1>Welcome to {{ shop_name }}</h1>
+            <p class="subtitle">Stories, rare editions &amp; quiet mornings in {{ city|upper }}</p>
+
+            {% if is_open %}
+                <p class="status-pill open"><span class="dot"></span> We are open now</p>
+            {% else %}
+                <p class="status-pill closed"><span class="dot"></span> Sorry, we are closed</p>
+            {% endif %}
+
+            <div class="actions">
+                <a href="{% url 'catalog' %}" class="btn">Browse the Shelves</a>
+                <a href="{% url 'about_us' %}" class="btn btn-outline">Our Story</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'home_page' %}" class="brand">Bookish.</a>
+            <div class="nav-links">
+                <a href="{% url 'home_page' %}">Home</a>
+                <a href="{% url 'catalog' %}">Books</a>
+                <a href="{% url 'about_us' %}" class="active">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        <div class="about-box">
+            <span class="eyebrow">OUR STORY</span>
+            <h1>About Our Bookshop</h1>
+            <p>Founded in 2020 in Dushanbe, we started with two wooden bookshelves and a love for timeless fiction, poetry, and philosophy.</p>
+            <p>Every title on our shelves is hand-selected to spark curiosity and slow down a busy day.</p>
+            <a href="{% url 'home_page' %}" class="btn">Back Home</a>
+        </div>
+    </main>
+</body>
+</html>

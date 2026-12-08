@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalog</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="{% url 'home_page' %}" class="brand">Bookish.</a>
+            <div class="nav-links">
+                <a href="{% url 'home_page' %}">Home</a>
+                <a href="{% url 'catalog' %}" class="active">Books</a>
+                <a href="{% url 'about_us' %}">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        <div class="section-header">
+            <div>
+                <span class="eyebrow">COLLECTION</span>
+                <h1>On Our Shelves</h1>
+            </div>
+            <p class="count-badge">{{ books|length }} titles available today</p>
+        </div>
+
+        <div class="cards">
+            {% for book in books %}
+                <article class="card">
+                    <div class="book-spine"></div>
+                    <div class="card-body">
+                        <span class="genre-tag">{{ book.genre|default:"Literature" }}</span>
+                        <h3>{{ book.title }}</h3>
+                        <p class="author">by {{ book.author }}</p>
+
+                        <div class="card-footer">
+                            <span class="price">{{ book.price }} TJS</span>
+                            {% if book.available %}
+                                <span class="badge green">In Stock</span>
+                            {% else %}
+                                <span class="badge red">Out of Stock</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
